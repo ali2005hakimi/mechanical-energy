@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فیزیک دهم | پایستگی انرژی مکانیکی و آزمون استاندارد</title>
+
+  <!-- فونت وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
+          colors: {
+            paper: { 50: '#FCFBF8', 100: '#F6F4EF', 200: '#EAE5DA', 300: '#DBD4C6' },
+            pine: { 50: '#ECFDF5', 100: '#D1FAE5', 700: '#2D6A4F', 800: '#1B4332', 900: '#132E22' },
+            terra: { 50: '#FFF4EE', 100: '#FFE4D6', 500: '#D9653B', 600: '#C85A32', 700: '#9E4221' },
+            ink: { 900: '#1C1917', 700: '#44403C', 500: '#78716C', 400: '#A8A29E' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX برای رندر دقیق و چاپی فرمول‌ها -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- MathLive: ویرایشگر بصری فرمول شبیه Symbolab -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mathlive"></script>
+
+  <!-- استایل اختصاصی و قالب چاپ PDF -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-paper-100 text-ink-900 font-sans min-h-screen flex flex-col selection:bg-pine-800 selection:text-paper-50">
+
+  <!-- هدر اصلی -->
+  <header class="no-print sticky top-0 z-40 border-b border-paper-300 bg-paper-50/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-pine-800 text-paper-50 flex items-center justify-center font-extrabold text-lg shadow-sm border border-pine-900">
+          E
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-ink-900">پایستگی انرژی مکانیکی</h1>
+          <p class="text-xs text-ink-500">فیزیک پایه دهم (فصل سوم) — آموزش تعاملی و آزمون ساختاریافته</p>
+        </div>
+      </div>
+
+      <!-- تب‌های ناوبری -->
+      <nav class="flex items-center gap-1 bg-paper-200/80 p-1 rounded-xl border border-paper-300">
+        <button data-tab="sim" class="main-tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all">
+          آموزش و شبیه‌ساز
+        </button>
+        <button data-tab="exam" class="main-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-terra-600"></span>
+          آزمون و برگه امتحانی
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ================================================= -->
+    <!-- تب ۱: آموزش و شبیه‌ساز پایستگی انرژی مکانیکی      -->
+    <!-- ================================================= -->
+    <section id="tab-sim" class="tab-panel no-print fade-in space-y-6">
+      <div class="pb-4 border-b border-paper-300">
+        <span class="text-xs font-bold text-terra-600">فصل سوم فیزیک دهم — بخش پایستگی و اتلاف انرژی</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink-900 mt-0.5">شبیه‌ساز حرکت روی سطح شیب‌دار</h2>
+        <p class="text-sm text-ink-500 mt-1">تبدیل انرژی پتانسیل گرانشی به انرژی جنبشی و اثر اصطکاک را به صورت زنده بررسی کنید.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- بوم شبیه‌ساز و نمودار انرژی -->
+        <div class="lg:col-span-8 paper-card rounded-2xl p-4 sm:p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-pine-50 text-pine-800 border border-pine-800/15 font-bold">انرژی مکانیکی</span>
+              <span class="text-ink-700 font-bold">$E = K + U \quad (g = 10\text{ m/s}^2)$</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="sim-play" class="px-4 py-1.5 rounded-lg bg-pine-800 hover:bg-pine-700 text-paper-50 font-bold text-xs transition-all">
+                رها کردن جسم
+              </button>
+              <button id="sim-pause" class="px-3.5 py-1.5 rounded-lg bg-paper-100 hover:bg-paper-200 text-ink-700 font-semibold text-xs border border-paper-300 transition-all">
+                توقف
+              </button>
+              <button id="sim-reset" class="px-3.5 py-1.5 rounded-lg bg-terra-50 hover:bg-terra-100 text-terra-700 font-semibold text-xs border border-terra-600/20 transition-all">
+                از نو
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-8 relative h-[330px] rounded-xl overflow-hidden bg-paper-50 border border-paper-300 graph-paper-bg">
+              <canvas id="sim-canvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- نمودار میله‌ای زنده انرژی‌ها -->
+            <div class="md:col-span-4 rounded-xl bg-paper-100 border border-paper-300 p-4 flex flex-col justify-between h-[330px]">
+              <div class="text-xs font-extrabold text-ink-700 text-center border-b border-paper-300 pb-2">نمودار انرژی‌ها (ژول)</div>
+              <div class="flex items-end justify-around flex-1 pt-4 pb-2 gap-2">
+                <div class="flex flex-col items-center h-full justify-end w-1/4">
+                  <span id="sim-bar-k-val" class="text-[11px] font-extrabold text-teal-800 mb-1" dir="ltr">0</span>
+                  <div class="w-full bg-paper-200 rounded-t-md h-44 flex items-end overflow-hidden border border-paper-300">
+                    <div id="sim-bar-k" class="w-full bg-teal-600 transition-all duration-75" style="height: 0%"></div>
+                  </div>
+                  <span class="text-[11px] text-ink-700 mt-1.5 font-bold">$K$</span>
+                </div>
+                <div class="flex flex-col items-center h-full justify-end w-1/4">
+                  <span id="sim-bar-u-val" class="text-[11px] font-extrabold text-amber-800 mb-1" dir="ltr">0</span>
+                  <div class="w-full bg-paper-200 rounded-t-md h-44 flex items-end overflow-hidden border border-paper-300">
+                    <div id="sim-bar-u" class="w-full bg-amber-500 transition-all duration-75" style="height: 100%"></div>
+                  </div>
+                  <span class="text-[11px] text-ink-700 mt-1.5 font-bold">$U$</span>
+                </div>
+                <div class="flex flex-col items-center h-full justify-end w-1/4">
+                  <span id="sim-bar-th-val" class="text-[11px] font-extrabold text-terra-700 mb-1" dir="ltr">0</span>
+                  <div class="w-full bg-paper-200 rounded-t-md h-44 flex items-end overflow-hidden border border-paper-300">
+                    <div id="sim-bar-th" class="w-full bg-terra-600 transition-all duration-75" style="height: 0%"></div>
+                  </div>
+                  <span class="text-[11px] text-ink-700 mt-1.5 font-bold">اتلاف</span>
+                </div>
+                <div class="flex flex-col items-center h-full justify-end w-1/4">
+                  <span id="sim-bar-e-val" class="text-[11px] font-extrabold text-pine-800 mb-1" dir="ltr">0</span>
+                  <div class="w-full bg-paper-200 rounded-t-md h-44 flex items-end overflow-hidden border border-paper-300">
+                    <div id="sim-bar-e" class="w-full bg-pine-800 transition-all duration-75" style="height: 100%"></div>
+                  </div>
+                  <span class="text-[11px] text-ink-700 mt-1.5 font-bold">کل</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- خوانش عددی زنده -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+            <div class="metric-box">
+              <span class="text-[11px] text-ink-500">ارتفاع فعلی ($h$)</span>
+              <strong id="sim-val-h" class="text-sm font-extrabold text-amber-700" dir="ltr">5.0 m</strong>
+            </div>
+            <div class="metric-box">
+              <span class="text-[11px] text-ink-500">تندی لحظه‌ای ($v$)</span>
+              <strong id="sim-val-v" class="text-sm font-extrabold text-teal-700" dir="ltr">0.0 m/s</strong>
+            </div>
+            <div class="metric-box">
+              <span class="text-[11px] text-ink-500">انرژی مکانیکی ($E$)</span>
+              <strong id="sim-val-em" class="text-sm font-extrabold text-pine-800" dir="ltr">100 J</strong>
+            </div>
+            <div class="metric-box">
+              <span class="text-[11px] text-ink-500">انرژی تلف‌شده ($|W_f|$)</span>
+              <strong id="sim-val-loss" class="text-sm font-extrabold text-terra-600" dir="ltr">0 J</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- کنترل‌ها و تمرین تکوینی -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="paper-card rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-extrabold text-ink-900 border-b border-paper-200 pb-2.5">تنظیم پارامترهای سطح شیب‌دار</h3>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-ink-700 font-medium">جرم جسم ($m$)</span>
+                <span id="sim-lbl-m" class="font-extrabold text-pine-800" dir="ltr">2 kg</span>
+              </div>
+              <input id="sim-mass" type="range" min="1" max="10" step="1" value="2" class="custom-slider w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-ink-700 font-medium">ارتفاع اولیه ($h_1$)</span>
+                <span id="sim-lbl-h" class="font-extrabold text-amber-700" dir="ltr">5 m</span>
+              </div>
+              <input id="sim-height" type="range" min="2" max="10" step="1" value="5" class="custom-slider w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-ink-700 font-medium">زاویه شیب ($\alpha$)</span>
+                <span id="sim-lbl-alpha" class="font-extrabold text-ink-900" dir="ltr">30°</span>
+              </div>
+              <input id="sim-alpha" type="range" min="20" max="50" step="5" value="30" class="custom-slider w-full" />
+            </div>
+
+            <div class="pt-3 border-t border-paper-200 space-y-3">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-xs font-bold text-ink-900">فعال‌سازی اصطکاک سطح</span>
+                <input id="sim-has-friction" type="checkbox" class="sr-only peer" />
+                <div class="w-10 h-5 bg-paper-300 rounded-full peer peer-checked:bg-terra-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow-sm after:transition-all peer-checked:after:-translate-x-5"></div>
+              </label>
+
+              <div id="sim-friction-wrap" class="opacity-40 pointer-events-none transition-opacity">
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-ink-700 font-medium">نیروی اصطکاک جنبشی ($f_k$)</span>
+                  <span id="sim-lbl-fk" class="font-extrabold text-terra-600" dir="ltr">4 N</span>
+                </div>
+                <input id="sim-friction" type="range" min="1" max="15" step="1" value="4" class="custom-slider w-full" />
+              </div>
+            </div>
+
+            <div id="sim-insight" class="p-3.5 rounded-xl bg-paper-100 border border-paper-300 text-xs leading-relaxed text-ink-700"></div>
+          </div>
+
+          <!-- تمرین تکوینی حین یادگیری -->
+          <div class="paper-card rounded-2xl p-5 border-r-4 border-r-terra-600">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-terra-700">تمرین اکتشافی (ارزشیابی تکوینی)</span>
+              <span id="sim-challenge-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-paper-200 text-ink-700 font-semibold">در انتظار اجرا</span>
+            </div>
+            <p class="text-xs text-ink-700 leading-relaxed mb-2">
+              در حالت <strong>بدون اصطکاک</strong>، ارتفاع را طوری تنظیم کن که تندی جسم در پایین سطح دقیقاً <strong>$10\text{ m/s}$</strong> شود. سپس جرم را تغییر بده و ببین تندی تغییر می‌کند یا نه.
+            </p>
+            <div id="sim-challenge-feedback" class="text-xs font-bold text-ink-500"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- خلاصه نکات و روابط کتاب درسی -->
+      <div class="paper-card rounded-2xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-paper-50 border border-paper-200 space-y-1.5">
+          <div class="text-xs font-extrabold text-pine-800">۱. انرژی مکانیکی کل</div>
+          <p class="text-xs text-ink-700 leading-relaxed">مجموع انرژی جنبشی و انرژی پتانسیل گرانشی در هر نقطه است: $E = K + U = \frac{1}{2}mv^2 + mgh$</p>
+        </div>
+        <div class="p-4 rounded-xl bg-paper-50 border border-paper-200 space-y-1.5">
+          <div class="text-xs font-extrabold text-amber-800">۲. پایستگی در نبود اصطکاک</div>
+          <p class="text-xs text-ink-700 leading-relaxed">در نبود نیروهای ناپایستار، انرژی مکانیکی ثابت می‌ماند ($E_1 = E_2$) و تندی مستقل از جرم است.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-paper-50 border border-paper-200 space-y-1.5">
+          <div class="text-xs font-extrabold text-terra-700">۳. کاهش انرژی در حضور اصطکاک</div>
+          <p class="text-xs text-ink-700 leading-relaxed">کار نیروی اصطکاک منفی است و باعث کاهش انرژی مکانیکی می‌شود: $E_2 - E_1 = W_f = -f_k d$</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= -->
+    <!-- تب ۲: آزمون ساختاریافته، خروجی PDF و تصحیح        -->
+    <!-- ================================================= -->
+    <section id="tab-exam" class="tab-panel hidden fade-in">
+
+      <!-- صفحه ۱ آزمون: مشخصات دانش‌آموز و راهنمای بارم -->
+      <div id="exam-start-screen" class="no-print max-w-2xl mx-auto">
+        <div class="paper-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-pine-800">
+          <div class="text-center mb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-pine-50 text-pine-800 border border-pine-800/15 mb-3">
+              ارزشیابی مبحث پایستگی انرژی مکانیکی | ۵ نمره
+            </span>
+            <h2 class="text-2xl font-extrabold text-ink-900">آزمون استاندارد فصل سوم</h2>
+            <p class="text-sm text-ink-500 mt-2 leading-relaxed">
+              سوالات در ۵ مرحله منظم از ساده به دشوار طراحی شده‌اند. اعداد مسائل محاسباتی و سناریوی تشریحی برای هر دانش‌آموز اختصاصی تولید می‌شود. در پایان ابتدا خروجی PDF برگه امتحانی خود را دریافت کرده و سپس نتیجه تصحیح و روبریک را مشاهده کنید.
+            </p>
+          </div>
+
+          <!-- جدول بارم‌بندی ۵ نمره‌ای -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-6 text-center">
+            <div class="p-2.5 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-[11px] text-ink-500">۱. صحیح / غلط</div>
+              <div class="text-xs font-extrabold text-pine-800 mt-1">۰.۵ نمره</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-[11px] text-ink-500">۲. جورچینی</div>
+              <div class="text-xs font-extrabold text-pine-800 mt-1">۱ نمره</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-[11px] text-ink-500">۳. چندگزینه‌ای</div>
+              <div class="text-xs font-extrabold text-pine-800 mt-1">۱ نمره</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-[11px] text-ink-500">۴. جای خالی</div>
+              <div class="text-xs font-extrabold text-pine-800 mt-1">۱ نمره</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-terra-50 border border-terra-600/30 col-span-2 sm:col-span-1">
+              <div class="text-[11px] text-terra-700 font-medium">۵. تشریحی</div>
+              <div class="text-xs font-extrabold text-terra-700 mt-1">۱.۵ نمره</div>
+            </div>
+          </div>
+
+          <!-- فرم مشخصات جهت درج در سربرگ برگه PDF -->
+          <form id="exam-auth-form" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-xs font-bold text-ink-700 mb-1.5">نام و نام خانوادگی</label>
+              <input id="student-name" type="text" required placeholder="مثلاً: علی حکیمی"
+                class="w-full px-4 py-3 rounded-xl bg-paper-50 border border-paper-300 focus:border-pine-800 focus:ring-2 focus:ring-pine-800/15 focus:outline-none text-sm text-ink-900 placeholder-ink-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="student-nid" class="block text-xs font-bold text-ink-700 mb-1.5">کد ملی (۱۰ رقم)</label>
+                <input id="student-nid" type="text" inputmode="numeric" maxlength="10" required placeholder="0012345678" dir="ltr"
+                  class="w-full px-4 py-3 rounded-xl bg-paper-50 border border-paper-300 focus:border-pine-800 focus:ring-2 focus:ring-pine-800/15 focus:outline-none text-sm text-ink-900 text-left placeholder-ink-400" />
+              </div>
+              <div>
+                <label for="student-phone" class="block text-xs font-bold text-ink-700 mb-1.5">شماره تماس</label>
+                <input id="student-phone" type="tel" inputmode="numeric" maxlength="11" required placeholder="09123456789" dir="ltr"
+                  class="w-full px-4 py-3 rounded-xl bg-paper-50 border border-paper-300 focus:border-pine-800 focus:ring-2 focus:ring-pine-800/15 focus:outline-none text-sm text-ink-900 text-left placeholder-ink-400" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-paper-50 font-extrabold text-sm shadow-sm transition-all mt-2">
+              شروع آزمون (مدت زمان: ۱۲ دقیقه)
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- صفحه ۲ آزمون: اجرای ۵ مرحله آزمون -->
+      <div id="exam-active-screen" class="no-print hidden max-w-4xl mx-auto space-y-5">
+        <div class="paper-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="active-student-avatar" class="w-10 h-10 rounded-full bg-pine-800 text-paper-50 flex items-center justify-center font-extrabold text-sm">د</div>
+            <div>
+              <div id="active-student-name" class="text-sm font-extrabold text-ink-900">نام دانش‌آموز</div>
+              <div id="active-stage-label" class="text-xs text-ink-500">مرحله ۱ از ۵</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-terra-50 border border-terra-600/25">
+            <span class="text-xs text-terra-700 font-medium">زمان باقی‌مانده:</span>
+            <span id="exam-timer" class="font-mono text-base font-extrabold text-terra-700" dir="ltr">12:00</span>
+          </div>
+        </div>
+
+        <!-- استپر ۵ مرحله‌ای -->
+        <div id="exam-stepper" class="grid grid-cols-5 gap-2"></div>
+
+        <!-- بدنه سوالات مرحله جاری -->
+        <div id="exam-stage-container" class="paper-card rounded-2xl p-5 sm:p-7 min-h-[340px]"></div>
+
+        <!-- دکمه‌های ناوبری مراحل -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="btn-exam-prev" class="px-5 py-2.5 rounded-xl bg-paper-50 hover:bg-paper-200 text-ink-700 font-bold text-sm border border-paper-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+            مرحله قبل
+          </button>
+
+          <div class="flex items-center gap-3">
+            <button id="btn-exam-next" class="px-6 py-2.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-paper-50 font-bold text-sm transition-all">
+              مرحله بعد
+            </button>
+            <button id="btn-exam-finish" class="hidden px-7 py-2.5 rounded-xl bg-terra-600 hover:bg-terra-700 text-paper-50 font-extrabold text-sm shadow-sm transition-all">
+              پایان آزمون و صدور برگه امتحانی
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- صفحه ۳ آزمون (گام اول پس از پایان): پیش‌نمایش برگه رسمی A4 و دریافت PDF -->
+      <div id="exam-sheet-screen" class="hidden max-w-4xl mx-auto space-y-5">
+        <div class="no-print paper-card rounded-2xl p-5 border-r-4 border-r-pine-800 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-pine-800">گام ۱ از ۲ — دریافت برگه امتحانی</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-ink-900 mt-0.5">برگه پاسخ‌نامه شما آماده است</h3>
+            <p class="text-xs text-ink-500 mt-1">ابتدا فایل PDF برگه رسمی خود را ذخیره کنید، سپس وارد مرحله تصحیح خودکار، بازخورد و مشاهده روبریک شوید.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-print-pdf"
+              class="px-5 py-2.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-paper-50 font-extrabold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2">
+              <span>دریافت / چاپ PDF برگه</span>
+            </button>
+            <button type="button" id="btn-go-feedback"
+              class="px-5 py-2.5 rounded-xl bg-terra-600 hover:bg-terra-700 text-paper-50 font-extrabold text-xs sm:text-sm transition-all">
+              مرحله بعد: تصحیح خودکار و روبریک
+            </button>
+          </div>
+        </div>
+
+        <!-- برگه رسمی A4 -->
+        <article id="exam-paper-sheet" class="exam-sheet-a4 bg-white border border-paper-300 rounded-2xl p-6 sm:p-10 shadow-sm"></article>
+      </div>
+
+      <!-- صفحه ۴ آزمون (گام دوم پس از PDF): تصحیح خودکار، بازخورد و روبریک -->
+      <div id="exam-feedback-screen" class="no-print hidden max-w-4xl mx-auto space-y-6">
+        <div class="paper-card rounded-2xl p-6 sm:p-8 text-center border-t-4 border-t-pine-800">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-pine-50 text-pine-800 border border-pine-800/20 mb-3">
+            گام ۲ از ۲ — تصحیح خودکار، بازخورد علمی و روبریک
+          </span>
+          <h2 class="text-2xl font-extrabold text-ink-900">کارنامه و تحلیل پاسخ‌ها</h2>
+          <p class="text-sm text-ink-500 mt-1">۴ بخش عینی به صورت خودکار از ۳.۵ نمره تصحیح شدند؛ بخش تشریحی (۱.۵ نمره) را با کلید و جدول روبریک زیر مقایسه و ارزیابی کنید.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+            <div class="p-4 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-xs text-ink-500">نمره بخش‌های عینی (خودکار)</div>
+              <div id="fb-auto-score" class="text-2xl font-extrabold text-pine-800 mt-1" dir="ltr">0 / 3.5</div>
+            </div>
+            <div class="p-4 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-xs text-ink-500">سهم بخش تشریحی و رسم شکل</div>
+              <div class="text-2xl font-extrabold text-terra-600 mt-1" dir="ltr">1.5 نمره</div>
+            </div>
+            <div class="p-4 rounded-xl bg-paper-100 border border-paper-300">
+              <div class="text-xs text-ink-500">نمره کل آزمون</div>
+              <div class="text-2xl font-extrabold text-ink-900 mt-1" dir="ltr">5.0 نمره</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <button type="button" id="btn-back-to-sheet" class="px-5 py-2.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-paper-50 text-xs sm:text-sm font-bold transition-all">
+              بازگشت به برگه رسمی و دانلود PDF
+            </button>
+            <button type="button" id="btn-exam-restart" class="px-5 py-2.5 rounded-xl bg-paper-50 hover:bg-paper-200 text-ink-700 text-xs sm:text-sm font-bold border border-paper-300 transition-all">
+              شروع یک آزمون جدید (با سوالات هم‌تراز)
+            </button>
+          </div>
+        </div>
+
+        <div id="fb-review-container" class="space-y-4"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- اعلان‌های گوشه صفحه -->
+  <div id="toast-container" class="no-print fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- فوتر -->
+  <footer class="no-print border-t border-paper-300 bg-paper-50 py-4 text-center text-xs text-ink-500">
+    پروژه آموزش تعاملی و ارزشیابی فیزیک پایه دهم — مبحث پایستگی انرژی مکانیکی
+  </footer>
+
+  <!-- اسکریپت‌های پروژه -->
+  <script src="js/simulator.js"></script>
+  <script src="js/exam-data.js"></script>
+  <script src="js/exam-engine.js"></script>
+
+  <script>
+    window.AppUI = {
+      renderMath(element = document.body) {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(element, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      },
+
+      showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const colors = {
+          success: 'border-pine-800/30 bg-pine-800 text-paper-50',
+          error: 'border-terra-700/30 bg-terra-700 text-paper-50',
+          warning: 'border-amber-600/30 bg-amber-600 text-paper-50',
+          info: 'border-paper-300 bg-ink-900 text-paper-50'
+        };
+        const toast = document.createElement('div');
+        toast.className = `px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3400);
+      },
+
+      toEnglishDigits(str) {
+        return String(str)
+          .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+          .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      },
+
+      switchTab(target) {
+        document.querySelectorAll('.main-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === target);
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+        if (target === 'sim' && window.SimController) {
+          window.SimController.resize();
+        }
+      }
+    };
+
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => window.AppUI.switchTab(btn.dataset.tab));
+    });
+
+    window.addEventListener('load', () => {
+      window.AppUI.renderMath(document.body);
+    });
+  </script>
+</body>
+</html>

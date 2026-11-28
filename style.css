@@ -1,0 +1,320 @@
+/* استایل تم کاغذی-تحریری (Warm Editorial) + قالب چاپ A4 */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F4EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC8BA;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1B4332;
+}
+
+.paper-card {
+  background: #FFFFFF;
+  border: 1px solid #E3DDD0;
+  box-shadow: 0 6px 20px -12px rgba(28, 25, 23, 0.12);
+}
+
+/* پس‌زمینه شطرنجی میلی‌متری */
+.graph-paper-bg {
+  background-color: #FCFBF8;
+  background-image:
+    linear-gradient(to right, rgba(27, 67, 50, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 67, 50, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.metric-box {
+  background: #FAF8F4;
+  border: 1px solid #E6E0D3;
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.main-tab-btn {
+  color: #57534E;
+}
+.main-tab-btn:hover {
+  color: #1C1917;
+}
+.main-tab-btn.active {
+  background: #FFFFFF;
+  color: #1B4332;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
+}
+
+/* اسلایدرهای لمسی */
+.custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E2DBD0;
+  outline: none;
+}
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1B4332;
+  border: 2.5px solid #FCFBF8;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(27, 67, 50, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #C85A32;
+}
+
+/* اصلاح جهت فرمول‌های KaTeX در متن راست‌به‌چپ */
+.katex {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  font-size: 1.04em;
+}
+.katex-display {
+  direction: ltr !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  margin: 0.25rem 0 !important;
+}
+
+/* ویرایشگر بصری فرمول شبیه Symbolab (MathLive) */
+math-field.physics-math-field {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.55rem 0.85rem;
+  font-size: 1.18rem;
+  direction: ltr;
+  text-align: left;
+  background: #FFFFFF;
+  color: #1C1917;
+  border: 1.5px solid #D9D2C4;
+  border-radius: 0.85rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  --caret-color: #1B4332;
+  --selection-background-color: #D1FAE5;
+  --contains-highlight-background-color: #FAF8F4;
+}
+math-field.physics-math-field:focus-within {
+  outline: none;
+  border-color: #1B4332;
+  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+}
+
+/* مخفی کردن آیکون‌های آبی پیش‌فرض داخل کادر فرمول‌ساز برای ظاهر یکدست */
+math-field.physics-math-field::part(menu-toggle),
+math-field.physics-math-field::part(virtual-keyboard-toggle) {
+  display: none;
+}
+
+/* ظاهر پیوسته و دفتری برای سطرهای متن و فرمول در پاسخ تشریحی */
+.solution-block-text {
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: #1C1917;
+  padding: 0.35rem 0.25rem;
+}
+.solution-block-text::placeholder {
+  color: #A8A29E;
+}
+
+.solution-block-row {
+  transition: background-color 0.15s ease;
+}
+.solution-block-row:focus-within {
+  background-color: #FCFBF8;
+}
+
+math-field.physics-math-field.inline-notebook-math {
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1.15rem;
+  background: #FAF8F4;
+  border: 1px solid #E3DDD0;
+  border-radius: 0.65rem;
+}
+math-field.physics-math-field.inline-notebook-math:focus-within {
+  background: #FFFFFF;
+  border-color: #1B4332;
+  box-shadow: 0 0 0 2.5px rgba(27, 67, 50, 0.12);
+}
+
+/* دکمه‌های کیبورد ریاضی خام */
+.sym-key {
+  background: #FFFFFF;
+  border: 1px solid #D9D2C4;
+  color: #1C1917;
+  min-width: 2.35rem;
+  height: 2.25rem;
+  padding: 0 0.55rem;
+  border-radius: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  user-select: none;
+}
+.sym-key:hover {
+  background: #ECFDF5;
+  border-color: #1B4332;
+  color: #1B4332;
+  transform: translateY(-1px);
+}
+.sym-key-var {
+  background: #FAF8F4;
+  border-color: #D5CCB8;
+  color: #1B4332;
+  font-family: Georgia, serif;
+}
+.sym-key-unit {
+  background: #FFF4EE;
+  border-color: rgba(200, 90, 50, 0.3);
+  color: #9E4221;
+  font-size: 0.78rem;
+}
+
+/* دکمه‌های ابزار نقاشی و رسم بردار */
+.draw-tool-btn {
+  background: #FFFFFF;
+  border: 1px solid #D9D2C4;
+  color: #44403C;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.draw-tool-btn:hover {
+  border-color: #1B4332;
+  color: #1B4332;
+}
+.draw-tool-btn.active {
+  background: #1B4332;
+  border-color: #132E22;
+  color: #FCFBF8;
+}
+
+.draw-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1.5px #CFC8BA;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.draw-color-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2.5px #1B4332;
+}
+
+/* آیتم‌های جورچینی خط‌کشی واقعی */
+.match-node {
+  position: relative;
+  transition: all 0.16s ease;
+}
+.match-node.is-selected {
+  border-color: #C85A32 !important;
+  background-color: #FFF4EE !important;
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.18);
+}
+
+/* انیمیشن ورود نرم */
+.fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================= */
+/* قوانین اختصاصی چاپ رسمی A4 (خروجی PDF تمیز)       */
+/* ================================================= */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #tab-exam {
+    display: block !important;
+  }
+
+  #exam-sheet-screen {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #exam-paper-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
